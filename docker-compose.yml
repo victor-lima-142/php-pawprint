@@ -1,0 +1,20 @@
+services:
+  pawprint-database:
+    image: mysql:9.6
+    ports:
+      - "3306:3306"
+      - "33060:33060"
+    env_file: .env
+    container_name: pawprint_database
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_PORT: ${DB_PORT}
+    volumes:
+      - pawprint_database:/var/lib/mysql
+
+volumes:
+  pawprint_database:
